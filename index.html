@@ -120,7 +120,8 @@ function connectAndSend(firstMessage){
   }
   setConnectionMessage("Connecting to your game server...");
   // For local testing, the page and server are both on this computer.
-  socket=new WebSocket("ws://localhost:8765");
+  const wsProtocol=location.protocol==="https:"?"wss://":"ws://";
+  socket=new WebSocket(wsProtocol+location.host+"/ws");
   socket.onopen=()=>{connected=true;send(firstMessage);setConnectionMessage("Connected to server.");};
   socket.onmessage=(event)=>{
     let data;
